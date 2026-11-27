@@ -560,7 +560,6 @@ hl.window_rule({
 })
 
 -- NetworkManager connection picker.
-hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("~/.local/bin/network-menu"), { description = "Network connections" })
 hl.layer_rule({
     name = "network-connections-panel",
     match = { namespace = "^quickshell-network$" },
@@ -568,14 +567,12 @@ hl.layer_rule({
 })
 
 -- Bluetooth connection and pairing panel.
-hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("~/.local/bin/bluetooth-menu"), { description = "Bluetooth connections" })
 hl.layer_rule({ name = "bluetooth-panel", match = { namespace = "^quickshell-bluetooth$" }, blur = true, ignore_alpha = 0.20, no_anim = true })
 
 -- Slide system monitors in/out from their saved home positions.
 hl.layer_rule({ name = "system-monitor-drawer", match = { namespace = "^desktop-widget-(cpu|temperature|memory|network)$" }, no_anim = true })
 
 -- Slide the status bar into or out of the top edge.
-hl.bind("SUPER + SHIFT + Q", hl.dsp.exec_cmd("~/.local/bin/quickshell-launcher toggleBar"), { description = "Toggle status bar" })
 
 -- Keep the settings editor within the usable display area.
 hl.window_rule({ name = "quickshell-settings-editor", match = { class = "^org[.]quickshell$", title = "^Quickshell Settings$" }, float = true, center = true })
