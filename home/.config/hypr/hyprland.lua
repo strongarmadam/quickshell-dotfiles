@@ -217,14 +217,14 @@ hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd(terminal .. " -e crabseek"))
 -- Launch via the wrapper so WEBKIT_DISABLE_DMABUF_RENDERER=1 is set for Stremio only.
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(terminal .. " -e cine"), { description = "Launch Cine" })
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(terminal .. " -e tagshelf tui"))
-hl.bind(mainMod .. " + SHIFT + I", hl.dsp.exec_cmd("@HOME@/.local/bin/proton-mail"), { description = "Launch Proton Mail" })
-hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("@HOME@/.local/bin/protonvpn-app"), { description = "Launch Proton VPN" })
+hl.bind(mainMod .. " + SHIFT + I", hl.dsp.exec_cmd("/home/adam/.local/bin/proton-mail"), { description = "Launch Proton Mail" })
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("/home/adam/.local/bin/protonvpn-app"), { description = "Launch Proton VPN" })
 
 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 -- WINDOW MANAGEMENT
 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 
-local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("@HOME@/.local/bin/close-app"))
+local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("/home/adam/.local/bin/close-app"))
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
@@ -350,6 +350,7 @@ hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/screensh
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("~/.config/hypr/scripts/close-all.sh"))
 
 
+hl.bind("SUPER + semicolon", hl.dsp.exec_cmd("~/.local/bin/hyprwarp"), { description = "Hyprwarp" })
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
@@ -440,7 +441,6 @@ hl.window_rule({
     opacity = "0.816 override 0.765 override 0.816 override",
     no_blur = false,
 })
-hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("~/.config/hypr/scripts/close-all.sh"))
 
 
 
@@ -529,10 +529,8 @@ hl.layer_rule({
 require("workspace-overview")
 
 -- Calendar dropdown.
-hl.bind("SUPER + D", hl.dsp.exec_cmd("~/.local/bin/quickshell-launcher calendar"), { description = "Toggle calendar" })
 
 -- Keyboard shortcut list and editor.
-hl.bind("SUPER + SHIFT + slash", hl.dsp.exec_cmd("~/.local/bin/keybindings-menu"), { description = "Keyboard shortcuts" })
 hl.window_rule({
     name = "keyboard-shortcuts-popup",
     match = { class = "^org[.]quickshell$", title = "^Keyboard shortcuts$" },
@@ -551,7 +549,6 @@ hl.window_rule({
 })
 
 -- Notification history.
-hl.bind("SUPER + N", hl.dsp.exec_cmd("~/.local/bin/quickshell-launcher notifications"), { description = "Toggle notifications" })
 
 -- Themed clipboard history popup.
 hl.window_rule({
@@ -575,7 +572,6 @@ hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("~/.local/bin/bluetooth-menu"), { d
 hl.layer_rule({ name = "bluetooth-panel", match = { namespace = "^quickshell-bluetooth$" }, blur = true, ignore_alpha = 0.20, no_anim = true })
 
 -- Slide system monitors in/out from their saved home positions.
-hl.bind("SUPER + Q", hl.dsp.exec_cmd("~/.local/bin/system-widgets"), { description = "Toggle system monitor widgets" })
 hl.layer_rule({ name = "system-monitor-drawer", match = { namespace = "^desktop-widget-(cpu|temperature|memory|network)$" }, no_anim = true })
 
 -- Slide the status bar into or out of the top edge.
