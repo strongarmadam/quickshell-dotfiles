@@ -39,6 +39,8 @@ require("hardware")
 ---------------------
 
 -- Set programs that you use
+local terminal    = "kitty"
+local fileManager = "kitty -e yazi"
 local menu = "~/.local/bin/quickshell-launcher"
 require("apps")
 
@@ -189,47 +191,50 @@ hl.gesture({
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
--- Display scaling on the focused monitor (the +/= and -/_ physical keys).
-hl.bind(mainMod .. " + SHIFT + equal", hl.dsp.exec_cmd("python3 ~/.config/hypr/scripts/display-scale.py bigger"), { description = "Make display content bigger" })
-hl.bind(mainMod .. " + SHIFT + minus", hl.dsp.exec_cmd("python3 ~/.config/hypr/scripts/display-scale.py smaller"), { description = "Make display content smaller" })
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+-- DISPLAY
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 
--- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
+-- Display scaling on the focused monitor (the +/= and -/_ physical keys).
+hl.bind(mainMod .. " + ALT + equal", hl.dsp.exec_cmd("python3 ~/.config/hypr/scripts/display-scale.py bigger"), { description = "Make display content bigger" })
+hl.bind(mainMod .. " + ALT + minus", hl.dsp.exec_cmd("python3 ~/.config/hypr/scripts/display-scale.py smaller"), { description = "Make display content smaller" })
+
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+-- APP LAUNCHERS
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+-- See https://wiki.hypr.land/Configuring/Basics/Binds/ for more
+hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("zen-browser"))
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(terminal .. " -e musikcube"), { description = "Launch MusicKube" })
+hl.bind(mainMod .. " + SHIFT + O", hl.dsp.exec_cmd(terminal .. " -e opencode"), { description = "Launch OpenCode" })
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd(terminal .. " -e localsend-cli"))
+hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd(terminal .. " -e gameshelf"), { description = "Launch Gameshelf" })
+hl.bind(mainMod .. " + SHIFT + Y", hl.dsp.exec_cmd(terminal .. " -e ytsub"), { description = "Launch ytsub" })
+hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd(terminal .. " -e crabseek"))
+-- Launch via the wrapper so WEBKIT_DISABLE_DMABUF_RENDERER=1 is set for Stremio only.
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(terminal .. " -e cine"), { description = "Launch Cine" })
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(terminal .. " -e tagshelf tui"))
+hl.bind(mainMod .. " + SHIFT + I", hl.dsp.exec_cmd("@HOME@/.local/bin/proton-mail"), { description = "Launch Proton Mail" })
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("@HOME@/.local/bin/protonvpn-app"), { description = "Launch Proton VPN" })
+
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+-- WINDOW MANAGEMENT
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("@HOME@/.local/bin/close-app"))
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
--- Vim workspace navigation across the five desktop workspaces.
-hl.bind("SUPER + H", hl.dsp.exec_cmd("~/.local/bin/clipboard-menu"), { description = "Clipboard history" })
-hl.bind(mainMod .. " + J", hl.dsp.exec_cmd("~/.local/bin/workspace-vim left"))
-hl.bind(mainMod .. " + K", hl.dsp.exec_cmd("~/.local/bin/workspace-vim right"))
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("~/.local/bin/workspace-vim last"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + SHIFT + K", hl.dsp.exec_cmd("~/.local/bin/power-menu"))
-hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("~/.local/bin/theme-menu"))
-hl.bind(mainMod .. " + SHIFT + ESCAPE", hl.dsp.exec_cmd("systemctl poweroff"))
 
--- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
-
--- Switch workspaces with mainMod + [0-9]
--- Move active window to a workspace with mainMod + SHIFT + [0-9]
-for i = 1, 10 do
-    local key = i % 10 -- 10 maps to key 0
-    hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
-    hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
-end
-
--- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/screenshot.sh"))
-
--- Scroll through existing workspaces with mainMod + scroll
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+-- Swap the focused tile with its neighbour with mainMod + SHIFT + arrow keys
+hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.swap({ direction = "left" }),  { description = "Swap window left" })
+hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.swap({ direction = "right" }), { description = "Swap window right" })
+hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.swap({ direction = "up" }),    { description = "Swap window up" })
+hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.swap({ direction = "down" }),  { description = "Swap window down" })
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 -- Exposed desktop widgets publish their hover target; app windows retain native dragging.
@@ -251,6 +256,78 @@ hl.bind("mouse:272", function()
 end, { release = true, ignore_mods = true, non_consuming = true, description = "Finish desktop widget drag" })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+-- FOCUS & NAVIGATION
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+-- Move focus with mainMod + arrow keys
+hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+
+-- Scroll through existing workspaces with mainMod + scroll
+hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+
+-- Change workspace one to the left/right with mainMod + ALT + arrow keys
+hl.bind(mainMod .. " + ALT + left",  hl.dsp.focus({ workspace = "e-1" }), { description = "Previous workspace" })
+hl.bind(mainMod .. " + ALT + right", hl.dsp.focus({ workspace = "e+1" }), { description = "Next workspace" })
+
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+-- WORKSPACES
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+-- Switch workspaces with mainMod + [0-9]
+-- Move active window to a workspace with mainMod + SHIFT + [0-9]
+for i = 1, 10 do
+    local key = i % 10 -- 10 maps to key 0
+    hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
+    hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
+end
+
+
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+-- DESKTOP PANELS & MENUS
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+-- Clipboard history popup.
+hl.bind("SUPER + H", hl.dsp.exec_cmd("~/.local/bin/clipboard-menu"), { description = "Clipboard history" })
+
+-- Calendar dropdown.
+hl.bind("SUPER + D", hl.dsp.exec_cmd("~/.local/bin/quickshell-launcher calendar"), { description = "Toggle calendar" })
+
+-- Notification history.
+hl.bind("SUPER + N", hl.dsp.exec_cmd("~/.local/bin/quickshell-launcher notifications"), { description = "Toggle notifications" })
+
+-- NetworkManager connection picker.
+hl.bind("SUPER + I", hl.dsp.exec_cmd("~/.local/bin/network-menu"), { description = "Network connections" })
+
+-- Bluetooth connection and pairing panel.
+hl.bind("SUPER + B", hl.dsp.exec_cmd("~/.local/bin/bluetooth-menu"), { description = "Bluetooth connections" })
+
+-- Slide system monitors in/out from their saved home positions.
+hl.bind("SUPER + Q", hl.dsp.exec_cmd("~/.local/bin/system-widgets"), { description = "Toggle system monitor widgets" })
+
+-- Slide the status bar into or out of the top edge.
+hl.bind("SUPER + A", hl.dsp.exec_cmd("~/.local/bin/quickshell-launcher toggleBar"), { description = "Toggle status bar" })
+
+-- Theme chooser.
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("~/.local/bin/theme-menu"))
+
+-- Power and lock menu.
+hl.bind(mainMod .. " + K", hl.dsp.exec_cmd("~/.local/bin/power-menu"))
+
+-- Keyboard shortcut list and editor.
+hl.bind("SUPER + SHIFT + slash", hl.dsp.exec_cmd("~/.local/bin/keybindings-menu"), { description = "Keyboard shortcuts" })
+
+-- Screen element hints (fallback when a widget has no native shortcut).
+hl.bind(mainMod .. " + ALT + space", hl.dsp.exec_cmd("neru hints --action left_click"), { description = "neru hints (fallback)" })
+
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+-- MEDIA & HARDWARE KEYS
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
@@ -259,11 +336,18 @@ hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_S
 hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
 
--- Requires playerctl
-hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+-- Requires playerctl (pacman -S playerctl). Prefer musikcube, fall back to any other MPRIS player.
+hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl -p musikcube,%any next"),       { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl -p musikcube,%any play-pause"), { locked = true })
+hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl -p musikcube,%any play-pause"), { locked = true })
+hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl -p musikcube,%any previous"),   { locked = true })
+
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+-- SYSTEM
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/screenshot.sh"))
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("~/.config/hypr/scripts/close-all.sh"))
 
 
 --------------------------------
