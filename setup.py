@@ -4,7 +4,7 @@ import argparse, datetime, hashlib, json, os, re, shlex, shutil, sys
 from scripts.bootstrap import choose_actions, describe_actions, run_actions
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
-DEFAULTS={'theme':'Moonlit Forest','browser':'firefox','terminal':'kitty','terminal_exec':'-e','files':'kitty -e yazi','monitor':'kitty -e btop','browser_key':'SUPER + B','terminal_key':'SUPER + RETURN','files_key':'SUPER + E','keyboard':'us','scale':1.0,'clipboard':True,'media':True,'extra_apps':[]}
+DEFAULTS={'theme':'Moonlit Forest','browser':'firefox','terminal':'kitty','terminal_exec':'-e','files':'kitty -e yazi','monitor':'kitty -e btop','browser_key':'SUPER + CTRL + B','terminal_key':'SUPER + SHIFT + RETURN','files_key':'SUPER + SHIFT + E','keyboard':'us','scale':1.0,'clipboard':True,'media':True,'extra_apps':[]}
 def combo(value):
     parts=[p.strip().upper() for p in value.split('+')]
     if len(parts)<2 or any(p not in ('SUPER','SHIFT','CTRL','ALT') for p in parts[:-1]) or not re.fullmatch(r'[A-Z0-9_:]+',parts[-1]):

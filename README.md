@@ -12,11 +12,15 @@ and machine-specific monitor settings are excluded.
 - Eight themes: 16-bit Sunset, Annapurna Retro, Autumn Grove, Bakery Hearth,
   Coral Lagoon, Moonlit Forest, Rivendell, and Space Green.
 - Animated status bar, workspace buttons, running-app icons, system tray, audio
-  controls, battery, disk use, dynamic Wi-Fi strength, and Ethernet status.
+  controls, battery, disk use, dynamic Wi-Fi strength, Ethernet status, and a
+  provider-agnostic VPN indicator.
 - CPU, memory, temperature, and network widgets; drag them with Super + left mouse.
 - Generic MPRIS media controls and a live output-audio spectrum. No music app or account required.
 - Standalone calendar, notifications, app launcher, clipboard history, Bluetooth,
   network connection picker, power/lock menu, and shortcut editor.
+- Example TUI launcher shortcuts for music, mail, torrents, games, photo library,
+  package management, and VPN clients. The commands are optional; install the
+  ones you want or rebind them.
 - Theme Creator: wallpaper, colors, highlights, outlines, shapes, fonts, window
   effects, GTK, Kitty, and ANSI colors. Existing themes are protected from overwrite.
 - Theme-aware GTK/Kitty styling, session-lock configuration, and SDDM theme assets.
@@ -132,7 +136,7 @@ provides both. The installer does not kill those applications for you.
 
 `~/.config/hypr/hardware.lua` contains the new machine's monitor/input choices.
 Edit this file for multiple displays. Prefer a scale supported by your monitor;
-Super + Shift + `=` / `-` adjusts to the nearest supported scale in 10% steps.
+Super + Alt + `=` / `-` adjusts to the nearest supported scale in 10% steps.
 The temperature helper detects common AMD/Intel sensors and falls back to Linux
 thermal zones; unsupported machines show zero rather than invented readings.
 
@@ -140,6 +144,8 @@ App choices live in `~/.config/desktop-apps.json`; launch bindings are in
 `~/.config/hypr/apps.lua`. The browser choice controls its shortcut and launcher
 web searches. Set your distribution's default browser separately if desired.
 For terminal execution, Kitty/foot/Alacritty use `-e`; GNOME Terminal uses `--`.
+The fixed TUI shortcuts in `hyprland.lua` are examples from the source desktop;
+they resolve through the session `PATH` but their commands are not bundled.
 
 Use Quickshell Settings → Theme Creator, or run:
 
@@ -156,25 +162,28 @@ history nor media metadata is part of this repository.
 
 | Shortcut | Action |
 | --- | --- |
-| Super + Return / B / E | Terminal / browser / files; configurable during setup |
-| Super + Space | Application launcher |
-| Super + Q | Hide/show monitor widgets; restore their home positions |
-| Super + Shift + Q | Hide/show status bar |
-| Super + Shift + T | Theme carousel |
-| Super + Shift + B / N | Bluetooth / network picker |
+| Super + Shift + Return / Ctrl + B / Shift + E | Terminal / browser / files; configurable during setup |
+| Super + Shift + Space | Application launcher |
+| Super + Q / A | Hide/show monitor widgets / status bar |
+| Super + T | Theme carousel |
+| Super + B / I | Bluetooth / network picker |
 | Super + D / N / H | Calendar / notifications / clipboard history |
 | Super + Shift + slash | Shortcut list and editor |
-| Super + Shift + K | Power and lock menu |
-| Super + Shift + S | Region screenshot; saves under Pictures/Screenshots |
-| Super + Shift + `=` / `-` | Display scaling |
-| Super + arrows | Focus window |
-| Super + J / K / L | Previous / next / fifth workspace |
+| Super + K | Power and lock menu |
+| Super + S | Region screenshot; saves under Pictures/Screenshots |
+| Super + Alt + `=` / `-` | Display scaling |
+| Super + arrows | Focus window; add Shift to swap |
+| Super + Alt + arrows | Previous / next workspace, including empty ones |
 | Super + 1…0 | Select workspace; add Shift to move a window |
-| Super + C / Shift + C | Close app / close all windows |
-| Super + F / V | Fullscreen / floating |
+| Super + C / Ctrl + C | Close app / close all windows |
+| Super + F / P / V | Fullscreen / pseudo-tile / floating |
 | Super + left/right mouse drag | Move / resize window; left drag also moves widgets |
-| Super + Shift + Escape | Immediate system power-off |
 | Super + W | Workspace overview; included in files-only setup too |
+| Super + semicolon | Hyprwarp pointer warp |
+| Super + Shift + M / O / L / G / Y / C | Music / OpenCode / LocalSend / games / YouTube TUI / Soulseek |
+| Super + Shift + S / T / R / I | Torrent streamer / music tagger / Calibre / email client |
+| Super + Shift + V / B / D / U | VPN / Beeper / torrent client / package manager |
+| Super + Shift + P | Photo library |
 
 The close-app helper sends a normal close request, waits, then terminates the
 process if it has no mapped windows left (for applications that otherwise hide

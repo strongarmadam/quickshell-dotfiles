@@ -4,10 +4,10 @@ spec=importlib.util.spec_from_file_location('setup',Path(__file__).resolve().par
 class SetupTests(unittest.TestCase):
  def choices(self):return dict(s.DEFAULTS,extra_apps=[])
  def test_reserved_shortcuts(self):
-  for key in ['SUPER + Q','SUPER + SHIFT + Q','SUPER + C','SUPER + 3','SUPER + SHIFT + B','SUPER + SPACE','SUPER + W']:
+  for key in ['SUPER + Q','SUPER + A','SUPER + C','SUPER + 3','SUPER + SHIFT + B','SUPER + SPACE','SUPER + W']:
    c=self.choices();c['browser_key']=key
    with self.assertRaises(ValueError,msg=key):s.validate(c)
-  c=self.choices();c['browser_key']='SUPER + E'
+  c=self.choices();c['browser_key']='SUPER + SHIFT + E'
   with self.assertRaises(ValueError):s.validate(c)
  def test_all_themes_and_custom_choices(self):
   with tempfile.TemporaryDirectory() as t:

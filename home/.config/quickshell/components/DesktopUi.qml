@@ -64,6 +64,8 @@ Scope {
     property int diskUsage: 0
     property string network: "…"
     property string networkIcon: "󰈂"
+    property string vpnConnection: ""
+    readonly property bool vpnActive: vpnConnection !== ""
     property var sink: Pipewire.defaultAudioSink
     readonly property var outputDevices: Pipewire.nodes.values.filter(node => node.isSink && !node.isStream && node.audio)
     readonly property var audio: sink ? sink.audio : null
@@ -77,14 +79,17 @@ Scope {
         id: net; command: ["python3", Quickshell.env("HOME") + "/.config/quickshell/network/backend.py", '{"op":"status"}']; running: true
         stdout: StdioCollector { onStreamFinished: {
             try {
-                const result=JSON.parse(text); if (!result.ok) { root.network="Unavailable"; root.networkIcon="󰈂"; return; }
+                const result=JSON.parse(text); if (!result.ok) { root.network="Unavailable"; root.networkIcon="󰈂"; root.vpnConnection=""; return; }
                 const state=result.status;
+                const vpnDevice=state.devices.find(d => ["tun","wireguard"].includes(d.type) && d.state.startsWith("connected"));
+                const vpnProfile=state.profiles.find(p => ["vpn","wireguard"].includes(p.type) && p.active);
+                root.vpnConnection=vpnDevice ? (vpnDevice.connection && vpnDevice.connection!=="--" ? vpnDevice.connection : vpnDevice.device) : vpnProfile ? vpnProfile.name : "";
                 const wired=state.devices.find(d => d.type==="ethernet" && d.state.startsWith("connected"));
                 const wifi=state.networks.find(n => n.active);
-                if (wired) { root.network=wired.connection; root.networkIcon="󰈀"; }
-                else if (wifi) { root.network=wifi.ssid + " · " + wifi.signal + "%"; root.networkIcon=wifi.signal>=75 ? "󰤨" : wifi.signal>=50 ? "󰤥" : wifi.signal>=25 ? "󰤢" : "󰤟"; }
+                if (wired) { root.network=wired.connection; root.networkIcon=root.vpnActive ? "󰖂" : "󰈀"; }
+                else if (wifi) { root.network=wifi.ssid + " · " + wifi.signal + "%"; root.networkIcon=root.vpnActive ? "󰖂" : wifi.signal>=75 ? "󰤨" : wifi.signal>=50 ? "󰤥" : wifi.signal>=25 ? "󰤢" : "󰤟"; }
                 else { root.network="Disconnected"; root.networkIcon=state.wifiAvailable ? "󰤭" : "󰈂"; }
-            } catch(e) { root.network="Unavailable"; root.networkIcon="󰈂"; }
+            } catch(e) { root.network="Unavailable"; root.networkIcon="󰈂"; root.vpnConnection=""; }
         } }
     }
     Timer { interval: 15000; running: true; repeat: true; onTriggered: { disk.running = true; net.running = true; } }
@@ -327,7 +332,7 @@ spacing: Config.Settings.value("shared", "DesktopUi", "spacing_2", 3)
                     UiButton { palette: root; boxed: true; label: "󰋊 " + root.diskUsage + "%"; onClicked: Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/desktop-app", "files"]) }
                     UiButton {
                         palette: root; boxed: true; implicitWidth: 30; implicitHeight: 28
-                        label: root.networkIcon; tooltip: "Network connections · " + root.network
+                        label: root.networkIcon; tooltip: "Network connections · " + root.network + (root.vpnActive ? " · VPN: " + root.vpnConnection : "")
                         onClicked: Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/network-menu"])
                     }
                     UiButton { palette: root; boxed: true; label: "󰂯"; tooltip: "Bluetooth settings"; onClicked: Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/bluetooth-menu"]) }
